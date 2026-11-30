@@ -1,0 +1,95 @@
+name: Bug 报告
+description: 插件没按预期工作（样式没出现、报错、格式错乱等）
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈。缺少环境信息的问题通常无法定位，请尽量填完整。
+
+  - type: input
+    id: version
+    attributes:
+      label: StyleHub 版本
+      description: 程序集版本，例如 1.2.0.0
+      placeholder: "1.2.0.0"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: word-bitness
+    attributes:
+      label: Word 位数
+      options:
+        - 64 位
+        - 32 位
+        - 不确定
+    validations:
+      required: true
+
+  - type: input
+    id: env
+    attributes:
+      label: 系统与 Office 版本
+      placeholder: "Windows 11 23H2 / Office 2021 专业增强版"
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      description: 从打开哪个文档开始，越具体越好
+      placeholder: |
+        1. 打开 xxx.docx
+        2. 开始选项卡选「长大毕业论文」
+        3. 单击「目录标题」卡片
+        4. ……
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: 期望结果
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: 实际结果
+      description: 有报错就把原文贴上来，别只写“不工作”
+    validations:
+      required: true
+
+  - type: textarea
+    id: diagnose
+    attributes:
+      label: diagnose.ps1 输出
+      description: 运行 `.\scripts\diagnose.ps1` 后粘贴完整输出
+      render: text
+    validations:
+      required: false
+
+  - type: textarea
+    id: log
+    attributes:
+      label: 相关日志
+      description: |
+        `%APPDATA%\StyleHub\logs\stylehub.log` 中出错时间点附近的内容。
+        请先删掉里面出现的私人文档路径。
+      render: text
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: 确认
+      options:
+        - label: 我已搜索过已有 Issue，没有重复
+          required: true
+        - label: 我没有修改 Normal.dotm，也没有降低宏安全等级
+          required: true

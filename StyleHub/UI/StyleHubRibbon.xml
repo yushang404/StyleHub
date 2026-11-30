@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<customUI xmlns="http://schemas.microsoft.com/office/2009/07/customui" onLoad="Ribbon_Load">
+  <ribbon>
+    <tabs>
+      <tab idMso="TabHome">
+        <group id="GroupStyleHubHomeLibrary" label="样式库" insertBeforeMso="GroupStyles">
+          <dropDown id="ddHomeLibrary"
+                    label="样式库"
+                    getSelectedItemIndex="GetScenarioLibrarySelectedIndex"
+                    getItemCount="GetScenarioLibraryItemCount"
+                    getItemLabel="GetScenarioLibraryItemLabel"
+                    getItemScreentip="GetScenarioLibraryItemScreentip"
+                    onAction="OnHomeLibrarySelected"
+                    supertip="选择样式库场景，例如本科毕业论文、SCI 学术论文、实验报告。" />
+        </group>
+      </tab>
+      <tab id="TabStyleHub" label="样式中心">
+        <group id="GroupStyleHubQuickSlots" label="快捷样式">
+          <button id="btnHomeQuick1Tab"
+                  size="large"
+                  getLabel="GetHomeQuick1Label"
+                  getImage="GetHomeQuick1Image"
+                  getEnabled="GetHomeQuick1Enabled"
+                  getScreentip="GetHomeQuick1Screentip"
+                  getSupertip="GetHomeQuick1Supertip"
+                  onAction="OnHomeQuick1Click" />
+          <button id="btnHomeQuick2Tab"
+                  size="large"
+                  getLabel="GetHomeQuick2Label"
+                  getImage="GetHomeQuick2Image"
+                  getEnabled="GetHomeQuick2Enabled"
+                  getScreentip="GetHomeQuick2Screentip"
+                  getSupertip="GetHomeQuick2Supertip"
+                  onAction="OnHomeQuick2Click" />
+          <button id="btnHomeQuick3Tab"
+                  size="large"
+                  getLabel="GetHomeQuick3Label"
+                  getImage="GetHomeQuick3Image"
+                  getEnabled="GetHomeQuick3Enabled"
+                  getScreentip="GetHomeQuick3Screentip"
+                  getSupertip="GetHomeQuick3Supertip"
+                  onAction="OnHomeQuick3Click" />
+          <gallery id="galScenarioStyles"
+                   label="更多样式"
+                   size="large"
+                   showItemLabel="true"
+                   showItemImage="true"
+                   columns="3"
+                   rows="2"
+                   itemWidth="112"
+                   itemHeight="58"
+                   getItemCount="GetCardItemCount"
+                   getItemLabel="GetCardItemLabel"
+                   getItemImage="GetCardItemImage"
+                   getItemScreentip="GetCardItemScreentip"
+                   getItemSupertip="GetCardItemSupertip"
+                   getSelectedItemIndex="GetCardSelectedIndex"
+                   onAction="OnCardItemClick"
+                   supertip="展开当前样式库的样式卡片；单击即可应用到当前选区，高亮项为选区当前样式。" />
+        </group>
+        <group id="GroupStyleHubScene" label="样式库">
+          <dropDown id="ddScenarioLibrary"
+                    label="样式库"
+                    getSelectedItemIndex="GetScenarioLibrarySelectedIndex"
+                    getItemCount="GetScenarioLibraryItemCount"
+                    getItemLabel="GetScenarioLibraryItemLabel"
+                    getItemScreentip="GetScenarioLibraryItemScreentip"
+                    onAction="OnScenarioLibrarySelected"
+                    supertip="切换当前使用的样式库场景。" />
+        </group>
+        <group id="GroupStyleHubCategory" label="分类">
+          <dropDown id="ddScenarioCategory"
+                    label="分类"
+                    getSelectedItemIndex="GetCategorySelectedIndex"
+                    getItemCount="GetCategoryItemCount"
+                    getItemLabel="GetCategoryItemLabel"
+                    onAction="OnCategorySelected"
+                    supertip="按分类筛选样式。" />
+        </group>
+        <group id="GroupStyleHubPanel" label="样式库">
+          <toggleButton id="btnTogglePane"
+                        label="打开样式库"
+                        size="large"
+                        imageMso="StylesPane"
+                        getPressed="GetTaskPanePressed"
+                        onAction="OnTogglePaneClick"
+                        supertip="打开或隐藏右侧 StyleHub 原生样式库侧边栏。" />
+          <button id="btnManageLibraries"
+                  label="管理样式库"
+                  size="large"
+                  imageMso="Organizer"
+                  onAction="OnManageLibrariesClick"
+                  supertip="新建、重命名、删除个人样式库，或导出/导入共享包。" />
+        </group>
+        <group id="GroupStyleHubCollect" label="收藏与导入">
+          <button id="btnCollectCurrent"
+                  label="收藏当前样式"
+                  size="large"
+                  imageMso="AddToFavorites"
+                  onAction="OnCollectCurrentClick"
+                  supertip="将当前光标或选区所在的段落/字符样式收藏到当前样式库。" />
+          <button id="btnExtractDocStyles"
+                  label="提取文档样式"
+                  size="large"
+                  imageMso="StyleModify"
+                  onAction="OnExtractDocStylesClick"
+                  supertip="列出当前 Word 文档中的样式并批量勾选收藏到个人样式库。" />
+          <button id="btnImportStyles"
+                  label="导入样式"
+                  size="large"
+                  imageMso="FileOpen"
+                  onAction="OnImportStylesClick"
+                  supertip="从其他 DOCX 或 DOTX 文件中读取样式并选择性导入当前样式库。" />
+        </group>
+        <group id="GroupStyleHubQuick" label="应用与同步">
+          <dynamicMenu id="menuQuickStyles"
+                       label="快捷样式"
+                       size="large"
+                       imageMso="QuickStylesGallery"
+                       getContent="GetQuickStylesMenuContent"
+                       invalidateContentOnDrop="true"
+                       supertip="一键应用已设为快捷的常用样式到当前选区。" />
+          <button id="btnSyncLibrary"
+                  label="同步整库"
+                  size="large"
+                  imageMso="SyncNow"
+                  onAction="OnSyncLibraryClick"
+                  supertip="将当前样式库的全部样式定义一键同步到当前文档样式列表（不改动正文选区）。" />
+        </group>
+      </tab>
+    </tabs>
+  </ribbon>
+</customUI>

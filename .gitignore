@@ -1,0 +1,17 @@
+# Visual Studio / .NET
+bin/
+obj/
+dist/
+.vs/
+*.user
+*.suo
+*.cache
+*.log
+*.tmp
+*.bak
+publish/
+.build/
+release/
+
+# local verification artifacts
+work/
