@@ -94,6 +94,12 @@ Set-ExecutionPolicy -Scope Process Bypass   # 仅在当前会话生效
 若本机没有 Office 开发工作负载，`build.ps1` 会自动切换到 **离线工具链**：
 用仓库内置的 Roslyn 编译器和清单签名工具完成构建，全程不联网、不还原 NuGet 包。
 
+改完代码可以跑一遍策略自检，确认没有引入联网调用、NuGet 依赖或对 `Normal.dotm` 的操作：
+
+```powershell
+.\scripts\check-offline.ps1
+```
+
 ---
 
 ## 安装
